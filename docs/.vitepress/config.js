@@ -14,10 +14,12 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: 'Python基础', link: '/python-basics.html' },
+      { text: 'Python进阶', link: '/python-decorator.html' },
       { text: 'Python自动化', link: '/auto-intro.html' },
       { text: 'Web自动化', link: '/web-selenium-setup.html' },
       { text: '接口自动化', link: '/api-requests.html' },
-      { text: 'APP自动化', link: '/app-appium-setup.html' }
+      { text: 'APP自动化', link: '/app-appium-setup.html' },
+      { text: '面试宝典', link: '/interview.html' }
     ],
 
     sidebar: [
@@ -29,6 +31,17 @@ export default defineConfig({
           { text: '函数与模块', link: '/python-function.html' },
           { text: '文件与异常处理', link: '/python-file-exception.html' },
           { text: '面向对象：类与对象', link: '/python-oop.html' }
+        ]
+      },
+      {
+        text: 'Python 进阶',
+        items: [
+          { text: '装饰器与闭包', link: '/python-decorator.html' },
+          { text: '迭代器与生成器', link: '/python-iterator.html' },
+          { text: '深浅拷贝与可变对象', link: '/python-copy.html' },
+          { text: '正则表达式', link: '/python-regex.html' },
+          { text: '日志模块 logging', link: '/python-logging.html' },
+          { text: '并发基础：线程与进程', link: '/python-concurrency.html' }
         ]
       },
       {
@@ -53,7 +66,8 @@ export default defineConfig({
         text: '接口自动化（requests + pytest）',
         items: [
           { text: 'requests 快速上手', link: '/api-requests.html' },
-          { text: 'pytest 接口测试框架', link: '/api-pytest.html' }
+          { text: 'pytest 接口测试框架', link: '/api-pytest.html' },
+          { text: 'pytest 深入进阶', link: '/pytest-advanced.html' }
         ]
       },
       {
@@ -61,6 +75,20 @@ export default defineConfig({
         items: [
           { text: 'Appium 原理与环境搭建', link: '/app-appium-setup.html' },
           { text: '元素定位与手机操作', link: '/app-elements-actions.html' }
+        ]
+      },
+      {
+        text: '测试必备技能',
+        items: [
+          { text: 'HTTP 协议与抓包', link: '/skill-http.html' },
+          { text: 'MySQL 数据库基础', link: '/skill-mysql.html' },
+          { text: 'Jenkins 持续集成', link: '/skill-jenkins.html' }
+        ]
+      },
+      {
+        text: '面试宝典',
+        items: [
+          { text: '高频面试题汇总', link: '/interview.html' }
         ]
       }
     ],
