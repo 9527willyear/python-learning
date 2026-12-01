@@ -1,0 +1,16 @@
+{
+  "name": "python-learning",
+  "version": "1.0.0",
+  "description": "Python 基础与自动化学习手册（Web自动化/接口自动化/APP自动化）",
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "keywords": ["python", "automation", "selenium", "requests", "appium"],
+  "license": "ISC",
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
