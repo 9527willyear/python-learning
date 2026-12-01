@@ -1,0 +1,1 @@
+import{_ as s,c as a,o as i,ag as e}from"./chunks/framework.Dk5ziuQZ.js";const k=JSON.parse('{"title":"Python 自动化学习手册","description":"","frontmatter":{},"headers":[],"relativePath":"index.md","filePath":"index.md"}'),n={name:"index.md"};function l(r,t,d,h,p,o){return i(),a("div",null,[...t[0]||(t[0]=[e("",10)])])}const y=s(n,[["render",l]]);export{k as __pageData,y as default};

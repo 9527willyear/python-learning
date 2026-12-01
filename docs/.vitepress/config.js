@@ -27,7 +27,8 @@ export default defineConfig({
           { text: '变量与数据类型', link: '/python-basics.html' },
           { text: '流程控制', link: '/python-control.html' },
           { text: '函数与模块', link: '/python-function.html' },
-          { text: '文件与异常处理', link: '/python-file-exception.html' }
+          { text: '文件与异常处理', link: '/python-file-exception.html' },
+          { text: '面向对象：类与对象', link: '/python-oop.html' }
         ]
       },
       {
