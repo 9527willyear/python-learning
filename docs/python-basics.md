@@ -229,7 +229,98 @@ tags = {"python", "测试", "python"}   # 集合：自动去重 → {'python', '
 nums = list(set([1, 2, 2, 3]))        # 经典去重技巧：先转集合再转回列表
 ```
 
-## 7. 练习题
+## 7. 进阶补充：其他类型与面试细节
+
+核心八种类型（str、int、float、bool、list、tuple、dict、set）之外，还有几个"小而重要"的知识点，面试经常从这里出题。
+
+### None：表示"什么都没有"
+
+```python
+result = None       # 空值，表示"没有结果"
+```
+
+**`== None` vs `is None`（面试高频）**：判断是不是 None，要用 `is`，不要用 `==`：
+
+```python
+result = None
+print(result is None)       # True —— 推荐写法
+print(result == None)       # True —— 能跑但不推荐
+```
+
+为什么？因为某些对象的 `==` 可能被改写（`__eq__`），用 `== None` 可能误判；`is` 判断的是"是不是同一个对象"，而 None 全局只有一个，用 `is` 永远正确。
+
+> **实战**：接口返回 JSON 里的 `null` 被 `json.loads()` 解析后就是 Python 的 `None`。断言时 `assert resp.json()["field"] is None` 判断字段为空。
+
+### bool 是 int 的"孩子"（面试题常客）
+
+```python
+print(True == 1)        # True
+print(False == 0)       # True
+print(True + True)      # 2 —— bool 可以直接当数字算！
+```
+
+bool 类型继承自 int，所以 `True` 就是 1、`False` 就是 0。这解释了为什么 `True == 1` 成立。
+
+### float 精度陷阱：`0.1 + 0.2` 不等于 `0.3`
+
+```python
+print(0.1 + 0.2)        # 0.30000000000000004 —— 不是 0.3！
+print(0.1 + 0.2 == 0.3) # False
+```
+
+**原因**：浮点数在计算机里用二进制存储，0.1 和 0.2 无法精确表示，累加后有微小误差。
+
+**怎么比较浮点数？** 不要直接 `==`，要判断"差值足够小"：
+
+```python
+import math
+print(math.isclose(0.1 + 0.2, 0.3))    # True —— 正确姿势
+```
+
+> **测试实战**：断言接口返回的金额时，用 `math.isclose` 或 `round` 比较，不要直接 `==`。
+
+### bytes：二进制数据
+
+```python
+data = b"hello"              # 字节串，用于文件二进制读写、网络传输
+text = data.decode("utf-8")  # bytes → str（解码）
+raw = text.encode("utf-8")   # str → bytes（编码）
+```
+
+读写图片、网络收发数据时用 bytes。和"编码"那一章呼应：encode 是把文字翻译成字节，decode 是把字节翻译回文字。
+
+### frozenset 和 complex：认识即可
+
+```python
+fs = frozenset([1, 2, 3])    # 不可修改的集合（类似 tuple 之于 list）
+c = 3 + 4j                   # 复数，科学计算才用
+```
+
+### isinstance vs type()：类型判断的正确姿势
+
+```python
+print(type(True) == bool)          # True —— 精确判断类型
+print(isinstance(True, int))       # True —— bool 是 int 子类，也算 int！
+```
+
+- `type(x) == T`：判断 x 的类型**恰好**是 T
+- `isinstance(x, T)`：判断 x 是 T **或 T 的子类**（更灵活，推荐）
+
+> **实战**：`isinstance` 更常用，比如 `isinstance(data, (list, tuple))` 判断"是列表或元组"（可以传多个类型）。
+
+### 完整类型清单速查
+
+| 分类 | 类型 | 可变性 |
+| --- | --- | --- |
+| 数字 | int、float、bool（int 子类）、complex | 不可变 |
+| 文本 | str | 不可变 |
+| 空值 | NoneType（None） | — |
+| 二进制 | bytes（不可变）、bytearray（可变） | 混合 |
+| 序列 | list（可变）、tuple（不可变） | 混合 |
+| 键值 | dict（可变） | 可变 |
+| 集合 | set（可变）、frozenset（不可变） | 混合 |
+
+## 8. 练习题
 
 **练习 1**：用户输入出生年份，计算今年多少岁（假设今年 2026 年）。
 
@@ -276,3 +367,5 @@ print(count)
 - 字符串索引从 0 开始，切片**含头不含尾**
 - 列表 `=` 赋值是引用，复制要用 `.copy()`
 - 字典 `.get()` 是防止 `KeyError` 的利器
+- 判断 None 用 `is None`；bool 是 int 子类（`True == 1`）
+- 浮点数比较用 `math.isclose`，不要直接 `==`（`0.1 + 0.2 != 0.3`）
