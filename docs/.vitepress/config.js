@@ -59,7 +59,9 @@ export default defineConfig({
           { text: '环境搭建与第一个脚本', link: '/web-selenium-setup.html' },
           { text: '元素定位详解', link: '/web-locators.html' },
           { text: '等待与常见操作', link: '/web-actions-waits.html' },
-          { text: 'Page Object 与 pytest 框架', link: '/web-pytest-framework.html' }
+          { text: 'Page Object 与 pytest 框架', link: '/web-pytest-framework.html' },
+          { text: 'Playwright：新一代工具', link: '/web-playwright.html' },
+          { text: '常见报错与验证码处理', link: '/web-troubleshooting.html' }
         ]
       },
       {
@@ -67,7 +69,8 @@ export default defineConfig({
         items: [
           { text: 'requests 快速上手', link: '/api-requests.html' },
           { text: 'pytest 接口测试框架', link: '/api-pytest.html' },
-          { text: 'pytest 深入进阶', link: '/pytest-advanced.html' }
+          { text: 'pytest 深入进阶', link: '/pytest-advanced.html' },
+          { text: '接口数据驱动实战（YAML）', link: '/api-data-driven.html' }
         ]
       },
       {
